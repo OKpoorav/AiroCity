@@ -144,7 +144,7 @@ export function Testimonials() {
   }, [playing, close]);
 
   return (
-    <section id="testimonials" className="bg-surface">
+    <section id="testimonials" className="bg-paper">
       <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-28">
         <SectionHeading
           label="Partners"

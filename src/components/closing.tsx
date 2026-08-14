@@ -45,7 +45,7 @@ export function Closing() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href="#b2b-login"
+                href="/b2b-login"
                 className="focus-ring press-lift rounded-full bg-stamp px-6 py-3.5 text-[0.95rem] font-semibold text-white"
               >
                 Login for B2B
@@ -59,7 +59,7 @@ export function Closing() {
             </div>
           </div>
           <div className="lg:pb-3">
-            <DestinationSearch id="search-footer" tone="paper" />
+            <DestinationSearch id="search-footer" />
           </div>
         </div>
       </section>

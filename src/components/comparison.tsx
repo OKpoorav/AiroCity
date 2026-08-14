@@ -44,80 +44,82 @@ const rows: { label: string; cells: [string, string] }[] = [
 
 export function Comparison() {
   return (
-    <section
-      id="agents"
-      className="mx-auto max-w-[1240px] px-5 pb-20 sm:px-8 lg:pb-28"
-    >
-      <SectionHeading
-        label="Same visa, two routes"
-        title="The difference is who walks it in."
-      />
+    <section id="agents" className="bg-surface">
+      <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-28">
+        <SectionHeading
+          label="Same visa, two routes"
+          title="The difference is who walks it in."
+        />
 
-      {/* Desktop: one grid, hairlines only */}
-      <div className="mt-10 hidden border-t border-rule lg:block">
-        <div className="grid grid-cols-[15rem_repeat(2,1fr)] gap-x-10 border-b border-rule py-4">
-          <span className="field-label text-ink-50">Step</span>
-          {columns.map((c, i) => (
-            <span
-              key={c}
-              className={`field-label ${i === 0 ? "text-stamp" : "text-ink-50"}`}
-            >
-              {c}
-            </span>
-          ))}
-        </div>
-        {rows.map((r) => (
-          <div
-            key={r.label}
-            className="grid grid-cols-[15rem_repeat(2,1fr)] items-baseline gap-x-10 border-b border-rule py-5"
-          >
-            <span className="text-[0.95rem] font-medium text-ink">
-              {r.label}
-            </span>
-            {r.cells.map((cell, i) => (
+        {/* Desktop: one grid, hairlines only */}
+        <div className="mt-10 hidden border-t border-rule lg:block">
+          <div className="grid grid-cols-[15rem_repeat(2,1fr)] gap-x-10 border-b border-rule py-4">
+            <span className="field-label text-ink-50">Step</span>
+            {columns.map((c, i) => (
               <span
-                key={columns[i]}
-                className={`text-[0.93rem] leading-relaxed ${
-                  i === 0 ? "text-ink" : "text-ink-50"
-                }`}
+                key={c}
+                className={`field-label ${i === 0 ? "text-stamp" : "text-ink-50"}`}
               >
-                {cell}
+                {c}
               </span>
             ))}
           </div>
-        ))}
-      </div>
-
-      {/* Mobile: one card per step */}
-      <div className="mt-10 space-y-4 lg:hidden">
-        {rows.map((r) => (
-          <div
-            key={r.label}
-            className="rounded-sticker border border-rule bg-card p-4"
-          >
-            <div className="field-label text-ink-50">{r.label}</div>
-            <ul className="mt-3 space-y-2.5">
+          {rows.map((r) => (
+            <div
+              key={r.label}
+              className="grid grid-cols-[15rem_repeat(2,1fr)] items-baseline gap-x-10 border-b border-rule py-5"
+            >
+              <span className="text-[0.95rem] font-medium text-ink">
+                {r.label}
+              </span>
               {r.cells.map((cell, i) => (
-                <li key={columns[i]} className="grid grid-cols-[6.5rem_1fr] gap-3">
-                  <span
-                    className={`meta pt-0.5 ${
-                      i === 0 ? "text-stamp" : "text-ink-50"
-                    }`}
-                  >
-                    {columns[i]}
-                  </span>
-                  <span
-                    className={`text-[0.9rem] leading-snug ${
-                      i === 0 ? "text-ink" : "text-ink-50"
-                    }`}
-                  >
-                    {cell}
-                  </span>
-                </li>
+                <span
+                  key={columns[i]}
+                  className={`text-[0.93rem] leading-relaxed ${
+                    i === 0 ? "text-ink" : "text-ink-50"
+                  }`}
+                >
+                  {cell}
+                </span>
               ))}
-            </ul>
-          </div>
-        ))}
+            </div>
+          ))}
+        </div>
+
+        {/* Mobile: one card per step */}
+        <div className="mt-10 space-y-4 lg:hidden">
+          {rows.map((r) => (
+            <div
+              key={r.label}
+              className="rounded-sticker border border-rule bg-card p-4"
+            >
+              <div className="field-label text-ink-50">{r.label}</div>
+              <ul className="mt-3 space-y-2.5">
+                {r.cells.map((cell, i) => (
+                  <li
+                    key={columns[i]}
+                    className="grid grid-cols-[6.5rem_1fr] gap-3"
+                  >
+                    <span
+                      className={`meta pt-0.5 ${
+                        i === 0 ? "text-stamp" : "text-ink-50"
+                      }`}
+                    >
+                      {columns[i]}
+                    </span>
+                    <span
+                      className={`text-[0.9rem] leading-snug ${
+                        i === 0 ? "text-ink" : "text-ink-50"
+                      }`}
+                    >
+                      {cell}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

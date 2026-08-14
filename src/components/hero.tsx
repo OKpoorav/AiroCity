@@ -11,13 +11,6 @@ import { VisaSticker } from "./visa-sticker";
 
 const front = destinations.find((d) => d.slug === "uae")!;
 
-/* Every figure below is published on airocity.in. */
-const proof = [
-  "15+ years working with embassies and high commissions",
-  "150,000+ customers served",
-  "24×7 partner support",
-];
-
 export function Hero() {
   const [canDrag, setCanDrag] = useState(false);
 
@@ -38,34 +31,28 @@ export function Hero() {
 
   return (
     <section id="top" className="relative z-30">
-      <div className="mx-auto grid max-w-[1240px] gap-14 px-5 pt-10 pb-16 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-12 lg:pt-16 lg:pb-24">
+      <div className="mx-auto grid max-w-[1240px] gap-14 px-5 pt-10 pb-12 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-12 lg:pt-16 lg:pb-16">
         <div className="max-w-[41rem]">
           <motion.p
             {...rise(0.05)}
             className="field-label inline-flex items-center gap-2 rounded-full border border-stamp/30 px-3 py-1.5 text-stamp"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-stamp" />
-            B2B visa desk for travel agents
+            Preferred partner since 2009
           </motion.p>
 
           <h1 className="mt-6">
             <motion.span
               {...rise(0.12)}
-              className="display tt-xl block text-[clamp(2.2rem,5.2vw,3.7rem)] text-ink"
+              className="display tt-xl block text-balance text-[clamp(2.1rem,4.9vw,3.45rem)] text-ink"
             >
-              Preferred partner for
+              Fifteen years filing visas
             </motion.span>
             <motion.span
               {...rise(0.2)}
-              className="display tt-xl block text-[clamp(2.2rem,5.2vw,3.7rem)] text-ink"
+              className="display tt-xl block text-balance text-[clamp(2.1rem,4.9vw,3.45rem)] text-ink"
             >
-              B2B visa filing.
-            </motion.span>
-            <motion.span
-              {...rise(0.28)}
-              className="display-wide tt-xl mt-2 block text-[clamp(2.2rem,5.2vw,3.7rem)] text-stamp"
-            >
-              Fifteen years of it.
+              for <span className="display-wide text-stamp">travel agents</span>.
             </motion.span>
           </h1>
 
@@ -80,17 +67,17 @@ export function Hero() {
 
           <motion.div
             {...rise(0.42)}
-            className="mt-7 flex flex-wrap items-center gap-3"
+            className="mt-8 flex flex-wrap items-center gap-3"
           >
             <a
-              href="#b2b-login"
+              href="/b2b-login"
               className="focus-ring press-lift inline-flex items-center gap-2 rounded-full bg-stamp px-6 py-3.5 text-[0.95rem] font-semibold text-white"
             >
               <LogIn size={17} aria-hidden />
               Login for B2B
             </a>
             <a
-              href="#enquire"
+              href="/enquire"
               className="focus-ring press-lift inline-flex items-center gap-2 rounded-full border border-brand/30 px-6 py-3.5 text-[0.95rem] font-semibold text-brand"
             >
               <MessageSquare size={17} aria-hidden />
@@ -98,29 +85,15 @@ export function Hero() {
             </a>
           </motion.div>
 
-          <motion.div {...rise(0.5)} className="mt-8">
+          <motion.div {...rise(0.5)} className="mt-9">
             <DestinationSearch />
           </motion.div>
 
-          <motion.ul
-            {...rise(0.58)}
-            className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2"
-          >
-            {proof.map((item) => (
-              <li
-                key={item}
-                className="field-label flex items-center gap-2 text-ink-70"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-                {item}
-              </li>
-            ))}
-          </motion.ul>
         </div>
 
         {/* The hero card carries the B2B mark: agents see partner terms, not
             the walk-in price. */}
-        <div className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
+        <div className="brand-glow relative isolate mx-auto w-full max-w-[26rem] lg:max-w-none">
           <motion.div
             initial={{ opacity: 0, y: 26, rotate: -3 }}
             animate={{ opacity: 1, y: 0, rotate: 0 }}
@@ -149,7 +122,9 @@ export function Hero() {
             >
               <VisaSticker destination={front} variant="hero" />
 
-              <div className="absolute top-12 right-4 origin-top-right scale-[0.7] sm:top-13 sm:right-6 sm:scale-100">
+              {/* Sits in the empty quarter beside the fee, clear of every
+                  field label on the card. */}
+              <div className="absolute right-5 bottom-[6.5rem] origin-bottom-right scale-[0.52] sm:right-5 sm:bottom-[7.1rem] sm:scale-[0.78]">
                 <motion.div
                   initial={{ opacity: 0, scale: 2.1, rotate: -34 }}
                   animate={{ opacity: 1, scale: 1, rotate: -11 }}

@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { type Destination, formatFee } from "@/lib/destinations";
 
 type VisaStickerProps = {
@@ -53,13 +54,13 @@ export function VisaSticker({
         </h3>
 
         <div
-          className={`grid grid-cols-2 gap-3 ${isHero ? "mt-7 sm:gap-6" : "mt-4"}`}
+          className={`grid grid-cols-2 gap-3 ${isHero ? "mt-5 sm:gap-6" : "mt-4"}`}
         >
           <Field label="Issued as" value={d.issuedAs} />
           <Field label="Processing time" value={d.processing} />
         </div>
 
-        <div className="mt-auto pt-5">
+        <div className={`mt-auto ${isHero ? "pt-8" : "pt-5"}`}>
           <div className="field-label text-ink-50">Fee quoted</div>
           <div
             className={`display tt-sm mt-1 text-ink ${
@@ -71,20 +72,25 @@ export function VisaSticker({
         </div>
       </div>
 
-      {/* Agents sign in for net rates; everyone else asks us. */}
-      <div className="flex items-stretch border-t border-rule">
+      {/* One obvious action. Net rates are the reason to sign in, so that
+          line stays secondary and explains itself. */}
+      <div className="border-t border-rule">
         <a
-          href="#b2b-login"
-          className="focus-ring flex-1 px-4 py-3 text-center text-[0.88rem] font-semibold text-stamp transition-colors duration-100 hover:bg-stamp/6 active:bg-stamp/12"
+          href={`/enquire?to=${d.slug}`}
+          className="focus-ring group/cta flex items-center justify-center gap-1.5 px-4 py-3.5 text-[0.9rem] font-semibold text-stamp transition-colors duration-100 hover:bg-stamp/6 active:bg-stamp/12"
         >
-          Login for B2B
+          Start this visa
+          <ArrowRight
+            size={15}
+            aria-hidden
+            className="transition-transform duration-200 ease-out group-hover/cta:translate-x-0.5"
+          />
         </a>
-        <span className="w-px self-stretch bg-rule" aria-hidden />
         <a
-          href="#enquire"
-          className="focus-ring flex-1 px-4 py-3 text-center text-[0.88rem] font-semibold text-brand transition-colors duration-100 hover:bg-brand/6 active:bg-brand/12"
+          href="/b2b-login"
+          className="focus-ring block border-t border-rule px-4 py-2.5 text-center text-[0.78rem] text-ink-50 transition-colors duration-100 hover:bg-brand/5 hover:text-brand active:bg-brand/10"
         >
-          Enquire
+          Agent? Sign in for net rates
         </a>
       </div>
     </article>

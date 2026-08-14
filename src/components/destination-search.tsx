@@ -49,20 +49,15 @@ function matches(d: Destination, q: string) {
 type DestinationSearchProps = {
   /** Anchor target. Unique per instance — the page renders two. */
   id?: string;
-  tone?: "ink" | "paper";
 };
 
-export function DestinationSearch({
-  id = "search",
-  tone = "ink",
-}: DestinationSearchProps) {
+export function DestinationSearch({ id = "search" }: DestinationSearchProps) {
   const [query, setQuery] = useState("");
   const [type, setType] = useState<VisaType>("All visa types");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
   const listId = useId();
-  const onDark = tone === "paper";
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -189,12 +184,6 @@ export function DestinationSearch({
           Search visas
         </button>
       </div>
-
-      <p
-        className={`meta mt-3 ${onDark ? "text-white/50" : "text-ink-50"}`}
-      >
-        Agents: sign in for net rates and bulk filing
-      </p>
 
       {/* The list is a material arriving, not a box appearing: it blurs and
           scales in from the field it belongs to, and leaves the same way. */}

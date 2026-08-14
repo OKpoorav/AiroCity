@@ -67,7 +67,7 @@ function EventCard({ event, index }: { event: TradeEvent; index: number }) {
         </dl>
 
         <a
-          href="#enquire"
+          href="/enquire"
           className="focus-ring mt-4 block rounded-full border border-brand/30 px-4 py-2.5 text-center text-[0.88rem] font-semibold text-brand transition-colors duration-100 hover:bg-brand/6 active:bg-brand/12"
         >
           Book a meeting
@@ -79,7 +79,7 @@ function EventCard({ event, index }: { event: TradeEvent; index: number }) {
 
 export function Events() {
   return (
-    <section id="events" className="bg-surface">
+    <section id="events" className="bg-paper">
       <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-28">
         <SectionHeading
           label="Meet us"

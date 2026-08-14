@@ -7,7 +7,7 @@ export function ProcessingTicker() {
   return (
     <section
       aria-label="Published processing times by destination"
-      className="relative overflow-hidden border-y border-rule bg-card/60 py-3"
+      className="relative overflow-hidden border-y border-rule bg-paper py-3"
     >
       <div className="marquee-track relative flex w-max">
         {[0, 1].map((copy) => (

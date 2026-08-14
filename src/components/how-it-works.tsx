@@ -75,7 +75,7 @@ export function HowItWorks() {
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
-            href="#b2b-login"
+            href="/b2b-login"
             className="focus-ring press-lift rounded-full bg-white px-6 py-3.5 text-[0.95rem] font-medium text-ink"
           >
             Login for B2B

@@ -56,13 +56,13 @@ export function SiteHeader() {
             +91 90845 97345
           </a>
           <a
-            href="#enquire"
+            href="/enquire"
             className="focus-ring press-lift hidden rounded-full border border-brand/30 px-4 py-2.5 text-[0.92rem] font-medium text-brand sm:block"
           >
             Enquire
           </a>
           <a
-            href="#b2b-login"
+            href="/b2b-login"
             className="focus-ring press-lift flex items-center gap-2 rounded-full bg-stamp px-5 py-2.5 text-[0.92rem] font-semibold text-white"
           >
             <LogIn size={16} aria-hidden />
@@ -105,7 +105,7 @@ export function SiteHeader() {
                 </a>
               ))}
               <a
-                href="#enquire"
+                href="/enquire"
                 onClick={() => setOpen(false)}
                 className="focus-ring -mx-2 border-b border-rule px-2 py-3.5 text-[1.05rem] text-ink transition-colors duration-100 active:bg-brand/6"
               >
