@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { LogIn, Menu, X } from "lucide-react";
 import { springSheet } from "@/lib/motion";
+import { Logo } from "./logo";
 
 const nav = [
   { label: "Visas", href: "#destinations" },
-  { label: "How it works", href: "#how" },
-  { label: "What we handle", href: "#promise" },
-  { label: "Questions", href: "#faq" },
+  { label: "For agents", href: "#b2b" },
+  { label: "Clients", href: "#testimonials" },
+  { label: "Meet us", href: "#events" },
 ];
 
 export function SiteHeader() {
@@ -27,21 +28,15 @@ export function SiteHeader() {
     <header
       data-scrolled={scrolled}
       className={`scroll-edge sticky top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "material" : ""
+        scrolled ? "material" : "bg-paper"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8">
-        <a
-          href="#top"
-          className="focus-ring press flex items-baseline gap-2 rounded-sm"
-        >
-          <span className="display-wide tt-sm text-[1.35rem]">Airocity</span>
-          <span className="field-label hidden text-ink-50 sm:inline">
-            Visas
-          </span>
+      <div className="mx-auto flex h-18 max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
+        <a href="#top" className="focus-ring press shrink-0 rounded-sm">
+          <Logo width={180} priority className="h-auto w-[140px] sm:w-[180px]" />
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {nav.map((item) => (
             <a
               key={item.href}
@@ -56,22 +51,29 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href="tel:+919084597345"
-            className="focus-ring press hidden rounded-full px-4 py-2 text-[0.92rem] text-ink-70 transition-colors hover:text-ink sm:block"
+            className="focus-ring hidden rounded-full px-3 py-2 text-[0.92rem] text-ink-70 transition-colors hover:text-ink xl:block"
           >
             +91 90845 97345
           </a>
           <a
-            href="#search"
-            className="focus-ring press-lift rounded-full bg-ink px-5 py-2.5 text-[0.92rem] font-medium text-paper"
+            href="#enquire"
+            className="focus-ring press-lift hidden rounded-full border border-brand/30 px-4 py-2.5 text-[0.92rem] font-medium text-brand sm:block"
           >
-            Check my visa
+            Enquire
+          </a>
+          <a
+            href="#b2b-login"
+            className="focus-ring press-lift flex items-center gap-2 rounded-full bg-stamp px-5 py-2.5 text-[0.92rem] font-semibold text-white"
+          >
+            <LogIn size={16} aria-hidden />
+            B2B login
           </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="focus-ring press -mr-1 ml-1 rounded-sm p-2 md:hidden"
+            className="focus-ring press -mr-1 ml-1 rounded-sm p-2 lg:hidden"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -89,7 +91,7 @@ export function SiteHeader() {
             exit={{ opacity: 0, height: 0, y: -8 }}
             transition={springSheet}
             style={{ transformOrigin: "top right" }}
-            className="material overflow-hidden md:hidden"
+            className="material overflow-hidden border-t border-rule lg:hidden"
           >
             <nav className="flex flex-col px-5 pb-5">
               {nav.map((item) => (
@@ -97,15 +99,22 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="focus-ring -mx-2 border-b border-rule px-2 py-3.5 text-[1.05rem] text-ink transition-colors duration-100 active:bg-ink/6"
+                  className="focus-ring -mx-2 border-b border-rule px-2 py-3.5 text-[1.05rem] text-ink transition-colors duration-100 active:bg-brand/6"
                 >
                   {item.label}
                 </a>
               ))}
               <a
+                href="#enquire"
+                onClick={() => setOpen(false)}
+                className="focus-ring -mx-2 border-b border-rule px-2 py-3.5 text-[1.05rem] text-ink transition-colors duration-100 active:bg-brand/6"
+              >
+                Enquire
+              </a>
+              <a
                 href="tel:+919084597345"
                 onClick={() => setOpen(false)}
-                className="focus-ring -mx-2 px-2 py-3.5 text-[1.05rem] text-ink transition-colors duration-100 active:bg-ink/6"
+                className="focus-ring -mx-2 px-2 py-3.5 text-[1.05rem] text-ink transition-colors duration-100 active:bg-brand/6"
               >
                 +91 90845 97345
               </a>

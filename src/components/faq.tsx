@@ -8,6 +8,14 @@ import { SectionHeading } from "./section-heading";
 
 const faqs = [
   {
+    q: "How does an agency open a B2B account?",
+    a: "Call +91 90845 97345 or send an enquiry with your agency details. Once the account is open, signing in reprices every route on this site to your net rate and unlocks bulk filing.",
+  },
+  {
+    q: "Can we file for a whole group at once?",
+    a: "Yes. Upload the group as one batch — families, crews, conference delegations — and track every traveller in it from a single view.",
+  },
+  {
     q: "How long will my visa take?",
     a: "It depends on the destination. Each card on this page shows the processing time we publish for that route — for example, 2–3 working days for a UAE tourist e-Visa and 30 working days for a UK tourist visa. The consulate sets the timeline; we tell you what it is before you start.",
   },

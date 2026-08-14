@@ -8,42 +8,42 @@ import { SectionHeading } from "./section-heading";
 const steps = [
   {
     n: "01",
-    title: "Pick where you're going",
-    body: "The visa category, the fee we quote and the consulate's processing time are on the same screen.",
-    meta: "You",
+    title: "Sign in and pick the route",
+    body: "Your net rate and the consulate's processing time appear together, so you can quote the client on the spot.",
+    meta: "Agent",
   },
   {
     n: "02",
-    title: "Upload your documents",
-    body: "Passport, photographs and supporting papers, uploaded online in one go.",
-    meta: "You",
+    title: "Upload the batch",
+    body: "Passports, photographs and supporting papers for one traveller or a whole group, in one submission.",
+    meta: "Agent",
   },
   {
     n: "03",
     title: "We scrutinise and book",
-    body: "Our team checks the file against that consulate's requirements, then books the appointment.",
+    body: "Our team checks every file against that consulate's requirements, then books the appointment.",
     meta: "Airocity",
   },
   {
     n: "04",
-    title: "We meet you at the centre",
-    body: "Meet and assist at VFS or the consulate on submission day, then status updates until the passport is back.",
+    title: "We submit and report back",
+    body: "Meet and assist at VFS or the consulate, then status your client can follow until the passport is back.",
     meta: "Airocity",
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how" className="guilloche-dark bg-ink">
+    <section id="how" className="bg-deep">
       <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-28">
         <SectionHeading
           label="How it works"
           tone="paper"
-          title="Four steps. You do two of them."
-          blurb="You choose the destination and hand over the documents. Everything after that — scrutiny, appointment, submission, updates — sits with us."
+          title="Four steps. Your agency does two."
+          blurb="You quote the client and collect the documents. Everything after that — scrutiny, appointment, submission, updates — sits with us."
         />
 
-        <ol className="mt-14 grid gap-px overflow-hidden rounded-sticker border border-paper/15 bg-paper/15 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-14 grid gap-px overflow-hidden rounded-sticker border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <motion.li
               key={s.n}
@@ -55,18 +55,18 @@ export function HowItWorks() {
                 duration: 0.55,
                 ease: easeReveal,
               }}
-              className="flex flex-col bg-ink p-6 lg:p-7"
+              className="flex flex-col bg-deep p-6 lg:p-7"
             >
               <div className="flex items-baseline justify-between">
-                <span className="font-mono text-[1.6rem] leading-none font-medium text-paper/35">
+                <span className="font-mono text-[1.6rem] leading-none font-medium text-white/35">
                   {s.n}
                 </span>
-                <span className="field-label text-granted">{s.meta}</span>
+                <span className="field-label text-stamp">{s.meta}</span>
               </div>
-              <h3 className="display tt-sm mt-6 text-[1.35rem] text-paper">
+              <h3 className="display tt-sm mt-6 text-[1.35rem] text-white">
                 {s.title}
               </h3>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-paper/65">
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-white/65">
                 {s.body}
               </p>
             </motion.li>
@@ -75,13 +75,13 @@ export function HowItWorks() {
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
-            href="#search"
-            className="focus-ring press-lift rounded-full bg-paper px-6 py-3.5 text-[0.95rem] font-medium text-ink"
+            href="#b2b-login"
+            className="focus-ring press-lift rounded-full bg-white px-6 py-3.5 text-[0.95rem] font-medium text-ink"
           >
-            Start an application
+            Login for B2B
           </a>
-          <span className="mrz text-paper/50">
-            Or call +91 90845 97345 — support answers 24×7
+          <span className="meta text-white/50">
+            Not a partner yet? Call +91 90845 97345 — support answers 24×7
           </span>
         </div>
       </div>

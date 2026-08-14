@@ -1,6 +1,6 @@
 import { SectionHeading } from "./section-heading";
 
-const columns = ["With Airocity", "On your own"];
+const columns = ["Through Airocity", "Filing it yourself"];
 
 /* Left column = services airocity.in lists. Right column = what the
    applicant is left doing without them. No claims about other agents. */
@@ -100,7 +100,7 @@ export function Comparison() {
               {r.cells.map((cell, i) => (
                 <li key={columns[i]} className="grid grid-cols-[6.5rem_1fr] gap-3">
                   <span
-                    className={`mrz pt-0.5 ${
+                    className={`meta pt-0.5 ${
                       i === 0 ? "text-stamp" : "text-ink-50"
                     }`}
                   >

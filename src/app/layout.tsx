@@ -24,9 +24,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Airocity — Visa consultants, New Delhi",
+  title: "Airocity Visas — B2B visa filing partner for travel agents",
   description:
-    "Tourist and business visa filing for travellers from India. Document scrutiny, consulate appointment booking, meet and assist at VFS, and online status tracking. Offices in Delhi, Mumbai, Chennai and Guwahati.",
+    "Preferred partner for B2B visa filing. Net rates and bulk submissions for travel agencies and corporates, with document scrutiny, consulate appointment booking, meet and assist at VFS and 24×7 partner support. Offices in Delhi, Mumbai, Chennai and Guwahati.",
 };
 
 export default function RootLayout({

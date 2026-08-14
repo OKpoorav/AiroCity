@@ -19,9 +19,9 @@ export function ProcessingTicker() {
             {row.map((d, i) => (
               <span
                 key={`${copy}-${d.slug}-${i}`}
-                className="mrz flex shrink-0 items-center gap-2.5 text-ink-70"
+                className="meta flex shrink-0 items-center gap-2.5 text-ink-70"
               >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-granted" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                 {d.flag} {d.country} · {d.category} {d.issuedAs} ·{" "}
                 {d.processing}
               </span>

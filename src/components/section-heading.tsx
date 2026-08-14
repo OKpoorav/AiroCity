@@ -30,17 +30,17 @@ export function SectionHeading({
     >
       <div
         className={`field-label flex items-center gap-3 ${
-          onPaper ? "text-paper/60" : "text-ink-50"
+          onPaper ? "text-white/60" : "text-ink-50"
         }`}
       >
         <span
-          className={`h-px w-8 ${onPaper ? "bg-paper/30" : "bg-rule"}`}
+          className={`h-px w-8 ${onPaper ? "bg-white/30" : "bg-rule"}`}
         />
         {label}
       </div>
       <h2
         className={`display tt-lg mt-4 text-[clamp(1.9rem,4.4vw,3rem)] ${
-          onPaper ? "text-paper" : "text-ink"
+          onPaper ? "text-white" : "text-ink"
         }`}
       >
         {title}
@@ -48,7 +48,7 @@ export function SectionHeading({
       {blurb ? (
         <p
           className={`mt-4 max-w-[38rem] text-[1.02rem] leading-relaxed ${
-            onPaper ? "text-paper/70" : "text-ink-70"
+            onPaper ? "text-white/70" : "text-ink-70"
           }`}
         >
           {blurb}

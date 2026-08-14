@@ -23,8 +23,8 @@ export function DestinationGrid() {
     >
       <SectionHeading
         label="Destinations"
-        title="The fee and the processing time, up front."
-        blurb="Each route below shows the visa category, how it's issued and the time the consulate takes. Confirm the quote with our team before you pay."
+        title="Every route, priced and dated up front."
+        blurb="Retail fees shown. Sign in to the partner account and each card reprices to your agency net rate. Confirm the quote with our team before you pay."
       />
 
       {/* The selection is one object moving between tabs, not six that blink. */}
@@ -39,15 +39,15 @@ export function DestinationGrid() {
               aria-pressed={selected}
               className={`focus-ring press field-label relative rounded-full border px-4 py-2 transition-colors ${
                 selected
-                  ? "border-ink text-paper"
-                  : "border-rule text-ink-70 hover:border-ink/40 hover:text-ink"
+                  ? "border-brand text-white"
+                  : "border-rule text-ink-70 hover:border-brand/45 hover:text-ink"
               }`}
             >
               {selected ? (
                 <motion.span
                   layoutId="region-pill"
                   transition={springUI}
-                  className="absolute inset-0 rounded-full bg-ink"
+                  className="absolute inset-0 rounded-full bg-brand"
                 />
               ) : null}
               <span className="relative">{r}</span>
@@ -64,7 +64,7 @@ export function DestinationGrid() {
 
       <a
         href="#destinations"
-        className="focus-ring press-lift mt-8 inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 text-[0.95rem] font-medium text-ink transition-[transform,border-color] hover:border-ink"
+        className="focus-ring press-lift mt-8 inline-flex items-center gap-2 rounded-full border border-brand/30 px-5 py-3 text-[0.95rem] font-medium text-ink transition-[transform,border-color] hover:border-brand"
       >
         See all destinations
         <ArrowUpRight size={17} />
