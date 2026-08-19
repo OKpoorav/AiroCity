@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { LogIn, Menu, X } from "lucide-react";
-import { springSheet } from "@/lib/motion";
+import { springSheet, springUI } from "@/lib/motion";
+import { DestinationSearch } from "./destination-search";
 import { Logo } from "./logo";
 
 const nav = [
@@ -16,6 +17,7 @@ const nav = [
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [searchStuck, setSearchStuck] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -24,9 +26,26 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Once the hero's search has scrolled past, the header keeps one within
+  // reach. Pages without a hero search (login, enquiry) never show it.
+  useEffect(() => {
+    const hero = document.getElementById("search");
+    if (!hero) return;
+    const io = new IntersectionObserver(
+      ([entry]) =>
+        setSearchStuck(
+          !entry.isIntersecting && entry.boundingClientRect.top < 0,
+        ),
+      { rootMargin: "-72px 0px 0px 0px" },
+    );
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <header
       data-scrolled={scrolled}
+      data-search={searchStuck}
       className={`scroll-edge sticky top-0 z-50 transition-colors duration-300 ${
         scrolled ? "material" : "bg-paper"
       }`}
@@ -79,6 +98,27 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+
+      {/* Docked under the bar rather than inside it: the header's own height
+          never changes, so nothing below it jumps when the row appears. */}
+      <AnimatePresence initial={false}>
+        {searchStuck && !open ? (
+          <motion.div
+            key="sticky-search"
+            initial={{ opacity: 0, y: -10, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.985 }}
+            transition={springUI}
+            style={{ transformOrigin: "top center" }}
+            data-scrolled="true"
+            className="scroll-edge absolute inset-x-0 top-full hidden bg-wash/95 backdrop-blur-xl lg:block"
+          >
+            <div className="mx-auto max-w-[840px] px-5 py-3 sm:px-8">
+              <DestinationSearch id="search-sticky" />
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       {/* Opens downward from the button that triggered it, and leaves the
           same way. */}

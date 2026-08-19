@@ -1,5 +1,6 @@
 import { AudienceSplit } from "@/components/audience-split";
 import { Closing } from "@/components/closing";
+import { Affiliations } from "@/components/affiliations";
 import { Comparison } from "@/components/comparison";
 import { DestinationGrid } from "@/components/destination-grid";
 import { Events } from "@/components/events";
@@ -28,6 +29,7 @@ export default function Home() {
         <HowItWorks />
         <Services />
         <Comparison />
+        <Affiliations />
         <Testimonials />
         <Faq />
         <Events />

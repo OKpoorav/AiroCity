@@ -75,11 +75,13 @@ function Card({
         <blockquote className="flex-1 text-[0.95rem] leading-relaxed text-ink-70">
           “{item.pullQuote}”
         </blockquote>
-        <div className="mt-4 border-t border-rule pt-3">
-          <div className="text-[0.95rem] font-semibold text-ink">
+        {/* Fixed height, so the rule above the name lands on the same line in
+            every card however long the quote runs. */}
+        <div className="mt-4 h-[4.5rem] shrink-0 border-t border-rule pt-3">
+          <div className="truncate text-[0.95rem] font-semibold text-ink">
             {item.name}
           </div>
-          <div className="meta mt-1 text-ink-50">
+          <div className="meta mt-1 line-clamp-2 text-ink-50">
             {item.role} · {item.company} · {item.city}
           </div>
         </div>

@@ -1,6 +1,9 @@
-import { destinations } from "@/lib/destinations";
-import { DestinationSearch } from "./destination-search";
+import { ArrowRight } from "lucide-react";
+import { destinations, formatFee } from "@/lib/destinations";
 import { Logo } from "./logo";
+
+/** The five routes the grid marks as most asked for. */
+const popular = destinations.filter((d) => d.popular).slice(0, 5);
 
 const footerNav = [
   {
@@ -31,16 +34,16 @@ export function Closing() {
     <div className="bg-deep text-white">
       <section
         id="enquire"
-        className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-28"
+        className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 lg:py-20"
       >
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-20">
+        <div className="grid gap-12 lg:grid-cols-[1fr_0.8fr] lg:items-center lg:gap-16">
           <div>
             <h2 className="display-wide tt-xl text-[clamp(2.8rem,8vw,5.4rem)] text-white">
               Where to?
             </h2>
-            <p className="mt-5 max-w-[30rem] text-[1.05rem] leading-relaxed text-white/70">
-              Pick a destination to see the visa category, the fee we quote and
-              the processing time the consulate works to. Partners see their net
+            <p className="mt-5 max-w-[32rem] text-[1.05rem] leading-relaxed text-white/70">
+              Every route carries the visa category, the fee we quote and the
+              processing time the consulate works to. Partners see their net
               rate after signing in.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -58,8 +61,49 @@ export function Closing() {
               </a>
             </div>
           </div>
-          <div className="lg:pb-3">
-            <DestinationSearch id="search-footer" />
+
+          {/* The routes people ask for most, priced, one press from an
+              enquiry — the space the search bar used to occupy now answers
+              the question the heading asks. */}
+          <div className="rounded-2xl border border-white/15 bg-white/[0.04]">
+            <div className="field-label flex items-center justify-between border-b border-white/12 px-5 py-3 text-white/45">
+              <span>Most requested</span>
+              <span>Fee quoted</span>
+            </div>
+            <ul>
+              {popular.map((d) => (
+                <li key={d.slug}>
+                  <a
+                    href={`/enquire?to=${d.slug}`}
+                    className="focus-ring group/row flex items-center gap-3 border-b border-white/10 px-5 py-3 transition-colors duration-100 last:border-0 hover:bg-white/6 active:bg-white/12"
+                  >
+                    <span className="text-base leading-none">{d.flag}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[0.95rem] font-medium text-white">
+                        {d.country}
+                      </span>
+                      <span className="meta block text-white/45">
+                        {d.category} {d.issuedAs} · {d.processing}
+                      </span>
+                    </span>
+                    <span className="font-mono text-[0.88rem] text-white/85">
+                      {formatFee(d)}
+                    </span>
+                    <ArrowRight
+                      size={15}
+                      aria-hidden
+                      className="shrink-0 text-white/35 transition-transform duration-200 ease-out group-hover/row:translate-x-0.5 group-hover/row:text-white/70"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#destinations"
+              className="focus-ring block border-t border-white/12 px-5 py-3 text-center text-[0.85rem] text-white/60 transition-colors duration-100 hover:bg-white/6 hover:text-white active:bg-white/12"
+            >
+              See all {destinations.length} destinations
+            </a>
           </div>
         </div>
       </section>

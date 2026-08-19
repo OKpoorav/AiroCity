@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Search } from "lucide-react";
 import { destinations, formatFee, type Destination } from "@/lib/destinations";
@@ -58,6 +59,7 @@ export function DestinationSearch({ id = "search" }: DestinationSearchProps) {
   const [active, setActive] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  const router = useRouter();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -85,12 +87,24 @@ export function DestinationSearch({ id = "search" }: DestinationSearchProps) {
     return () => document.removeEventListener("mousedown", onDown);
   }, []);
 
-  const choose = (index: number) => {
-    const picked = deduped[index];
-    if (!picked) return;
-    setQuery(picked.country);
+  /**
+   * A search that only fills its own field is a dead end. Picking a route
+   * starts the enquiry for it, prefilled; searching with nothing chosen falls
+   * back to the full list further down the page.
+   */
+  const go = (picked?: Destination) => {
     setOpen(false);
+    if (picked) {
+      setQuery(picked.country);
+      router.push(`/enquire?to=${picked.slug}`);
+      return;
+    }
+    document
+      .getElementById("destinations")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  const choose = (index: number) => go(deduped[index]);
 
   return (
     <div ref={wrapRef} className="relative" id={id}>
@@ -179,6 +193,7 @@ export function DestinationSearch({ id = "search" }: DestinationSearchProps) {
 
         <button
           type="button"
+          onClick={() => go(deduped[active] ?? deduped[0])}
           className="focus-ring press-lift flex shrink-0 items-center justify-center gap-2 rounded-full bg-stamp px-6 py-3.5 text-[0.95rem] font-semibold text-white sm:py-0"
         >
           Search visas
@@ -245,9 +260,25 @@ export function DestinationSearch({ id = "search" }: DestinationSearchProps) {
             style={{ transformOrigin: "top center" }}
             className="absolute top-full right-0 left-0 z-40 mt-2 rounded-2xl border border-rule bg-card px-4 py-5 text-[0.95rem] text-ink-70 shadow-lg"
           >
-            No {type === "All visa types" ? "" : `${type.toLowerCase()} `}visa
-            listed for “{query}”. Call +91 90845 97345 and we&apos;ll tell you
-            what that consulate needs.
+            <p>
+              No {type === "All visa types" ? "" : `${type.toLowerCase()} `}visa
+              listed for “{query}”. Tell us where you are sending them and
+              we&apos;ll come back with what that consulate needs.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <a
+                href="/enquire"
+                className="focus-ring press rounded-full bg-stamp px-4 py-2 text-[0.85rem] font-semibold text-white"
+              >
+                Send an enquiry
+              </a>
+              <a
+                href="tel:+919084597345"
+                className="focus-ring press rounded-full border border-brand/30 px-4 py-2 text-[0.85rem] font-semibold text-brand"
+              >
+                +91 90845 97345
+              </a>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>

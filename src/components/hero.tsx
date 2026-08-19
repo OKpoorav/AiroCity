@@ -1,28 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { LogIn, MessageSquare } from "lucide-react";
-import { destinations } from "@/lib/destinations";
-import { easeReveal, springDrag, springUI } from "@/lib/motion";
+import { easeReveal } from "@/lib/motion";
 import { DestinationSearch } from "./destination-search";
-import { StampMark } from "./stamp-mark";
-import { VisaSticker } from "./visa-sticker";
-
-const front = destinations.find((d) => d.slug === "uae")!;
+import { HeroVideo } from "./hero-video";
 
 export function Hero() {
-  const [canDrag, setCanDrag] = useState(false);
-
-  // Touch belongs to the scroller here; only a precise pointer gets to grab.
-  useEffect(() => {
-    const mq = window.matchMedia("(pointer: fine)");
-    const sync = () => setCanDrag(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
   const rise = (delay: number) => ({
     initial: { opacity: 0, y: 16 },
     animate: { opacity: 1, y: 0 },
@@ -91,8 +75,8 @@ export function Hero() {
 
         </div>
 
-        {/* The hero card carries the B2B mark: agents see partner terms, not
-            the walk-in price. */}
+        {/* The clip does the explaining the copy can't: what a partner
+            actually sees. Pressing it opens the film full size. */}
         <div className="brand-glow relative isolate mx-auto w-full max-w-[26rem] lg:max-w-none">
           <motion.div
             initial={{ opacity: 0, y: 26, rotate: -3 }}
@@ -108,37 +92,15 @@ export function Hero() {
               aria-hidden
               className="absolute -top-3 right-3 left-3 h-44 origin-bottom rotate-[-2deg] rounded-sticker border border-rule bg-card shadow-[0_10px_24px_-20px_rgba(29,42,51,0.6)]"
             />
-            {/* Grabbable. It tracks the pointer 1:1, resists further the
-                further it's pulled, and springs home carrying the velocity it
-                was released at. Pointer-only: on touch, this area scrolls. */}
-            <motion.div
-              drag={canDrag}
-              dragSnapToOrigin
-              dragElastic={0.16}
-              dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
-              dragTransition={springDrag}
-              whileDrag={{ scale: 1.015, cursor: "grabbing" }}
-              className={`relative ${canDrag ? "cursor-grab" : ""}`}
-            >
-              <VisaSticker destination={front} variant="hero" />
-
-              {/* Sits in the empty quarter beside the fee, clear of every
-                  field label on the card. */}
-              <div className="absolute right-5 bottom-[6.5rem] origin-bottom-right scale-[0.52] sm:right-5 sm:bottom-[7.1rem] sm:scale-[0.78]">
-                <motion.div
-                  initial={{ opacity: 0, scale: 2.1, rotate: -34 }}
-                  animate={{ opacity: 1, scale: 1, rotate: -11 }}
-                  transition={{ ...springUI, delay: 1.05 }}
-                  className="origin-center"
-                >
-                  <StampMark label="B2B partner" sub="Net rates · Bulk filing" />
-                </motion.div>
-              </div>
-            </motion.div>
+            {/* No drag here: the whole face of the card is the play
+                control, and a grab gesture would fight the press. */}
+            <div className="relative">
+              <HeroVideo />
+            </div>
           </motion.div>
 
           <motion.p {...rise(1.35)} className="meta mt-4 text-ink-50">
-            Retail fee shown. Partner net rates appear once you sign in.
+            The partner dashboard. Net rates appear once you sign in.
           </motion.p>
         </div>
       </div>
