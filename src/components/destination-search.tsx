@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { destinations, formatFee, type Destination } from "@/lib/destinations";
 import { springSnappy } from "@/lib/motion";
+import { Toast } from "./toast";
 
 const materialEnter = { opacity: 0, y: -6, scale: 0.97, filter: "blur(8px)" };
 const materialShown = { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" };
@@ -192,7 +192,9 @@ export function DestinationSearch({
   const [active, setActive] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
   const listId = useId();
-  const router = useRouter();
+  const [toast, setToast] = useState<string | null>(null);
+  // Stable, so typing in the field doesn't restart the toast's own timer.
+  const clearToast = useCallback(() => setToast(null), []);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -221,15 +223,16 @@ export function DestinationSearch({
   }, []);
 
   /**
-   * A search that only fills its own field is a dead end. Picking a route
-   * starts the enquiry for it, prefilled; searching with nothing chosen falls
-   * back to the full list further down the page.
+   * TEMPORARY: the per-destination pages don't exist yet, so picking a route
+   * says so rather than dropping people somewhere that isn't what they asked
+   * for. Swap the toast for `router.push(`/visa/${picked.slug}`)` once those
+   * pages are built.
    */
   const go = (picked?: Destination) => {
     setOpen(false);
     if (picked) {
       setQuery(picked.country);
-      router.push(`/enquire?to=${picked.slug}`);
+      setToast(`${picked.country} ${picked.category.toLowerCase()} visa page isn't built yet.`);
       return;
     }
     document
@@ -241,6 +244,7 @@ export function DestinationSearch({
 
   return (
     <div ref={wrapRef} className="relative" id={id}>
+      <Toast message={toast} onClose={clearToast} />
       {/* One line, the width of the page. Labels live in the placeholders,
           because a bar that sits in the chrome all day shouldn't shout. */}
       <div
@@ -286,7 +290,7 @@ export function DestinationSearch({
           aria-autocomplete="list"
           autoComplete="off"
           placeholder="Where are you going?"
-          className="ml-2 min-w-0 flex-1 bg-transparent text-[0.98rem] text-ink outline-none placeholder:text-ink-50/80"
+          className="ml-2 h-full min-w-0 flex-1 bg-transparent text-[0.98rem] text-ink outline-none placeholder:text-ink-50/80"
         />
 
         <div className="hidden h-6 w-px shrink-0 bg-rule sm:block" />

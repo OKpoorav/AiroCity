@@ -110,8 +110,8 @@ export function Closing() {
 
       <footer className="border-t border-white/15">
         <div className="mx-auto max-w-[1240px] px-5 py-14 sm:px-8">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
-            <div>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
+            <div className="col-span-2 lg:col-span-1">
               <span className="inline-block rounded-lg bg-white px-3 py-2">
                 <Logo width={150} className="h-auto w-[150px]" />
               </span>
@@ -122,7 +122,7 @@ export function Closing() {
               </p>
               <a
                 href="tel:+919084597345"
-                className="focus-ring press meta mt-5 inline-block rounded-full border border-white/25 px-4 py-2 text-white/80 transition-[transform,border-color] hover:border-white/60"
+                className="focus-ring press meta mt-5 inline-block rounded-full border border-white/25 px-4 py-2.5 text-white/80 transition-[transform,border-color] hover:border-white/60"
               >
                 +91 90845 97345 · 24×7
               </a>

@@ -13,7 +13,7 @@ export function Hero() {
   });
 
   return (
-    <section id="top" className="relative z-30">
+    <section id="top" className="relative z-30 overflow-x-clip">
       <div className="mx-auto grid max-w-[1240px] gap-14 px-5 pt-10 pb-12 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-12 lg:pt-14 lg:pb-16">
         <div className="max-w-[41rem]">
           <motion.p

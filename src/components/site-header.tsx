@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { LogIn, Menu, X } from "lucide-react";
-import { springSheet } from "@/lib/motion";
+import { springSheet, springUI } from "@/lib/motion";
 import { DestinationSearch } from "./destination-search";
 import { Logo } from "./logo";
 
@@ -16,10 +16,35 @@ const nav = [
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const [hideSearch, setHideSearch] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    // On a phone the chrome is a sixth of the screen, so the search row gives
+    // its height back while you read and returns the moment you scroll up —
+    // the direction of the gesture says which one you want.
+    let last = window.scrollY;
+    // Momentum and rubber-banding both produce small reversals, so the row
+    // only changes its mind after 48px of travel in one direction.
+    let travel = 0;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      const delta = y - last;
+      if (delta > 0 !== travel > 0) travel = 0;
+      travel += delta;
+      if (y < 140) {
+        setHideSearch(false);
+        travel = 0;
+      } else if (travel > 48) {
+        setHideSearch(true);
+        travel = 0;
+      } else if (travel < -48) {
+        setHideSearch(false);
+        travel = 0;
+      }
+      last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -84,7 +109,13 @@ export function SiteHeader() {
       {/* The search is chrome, not hero decoration: it sits on the same
           surface as the nav, keeps its place on every scroll position, and
           gives height back once the page has moved. */}
-      <div className="border-t border-rule/70">
+      <motion.div
+        animate={{ height: hideSearch ? 0 : "auto", opacity: hideSearch ? 0 : 1 }}
+        transition={springUI}
+        className={`border-t border-rule/70 lg:!h-auto lg:!opacity-100 ${
+          hideSearch ? "overflow-hidden" : ""
+        }`}
+      >
         <div
           className={`mx-auto max-w-[1240px] px-5 transition-[padding] duration-300 ease-out sm:px-8 ${
             scrolled ? "py-2" : "py-3"
@@ -92,7 +123,7 @@ export function SiteHeader() {
         >
           <DestinationSearch compact={scrolled} />
         </div>
-      </div>
+      </motion.div>
 
       {/* Opens downward from the button that triggered it, and leaves the
           same way. */}

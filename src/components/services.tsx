@@ -49,7 +49,7 @@ export function Services() {
             <SectionHeading
               label="For travel agents"
               title="What the partner login gets you."
-              blurb="Airocity has worked with embassies and high commissions for over fifteen years, from offices in Delhi, Mumbai, Chennai and Guwahati."
+              blurb="Fifteen years of visa filing experience, from offices in Delhi, Mumbai, Chennai and Guwahati."
             />
 
             <dl className="mt-10 divide-y divide-rule border-y border-rule">

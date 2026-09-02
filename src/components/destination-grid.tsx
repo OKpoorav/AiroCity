@@ -37,7 +37,7 @@ export function DestinationGrid() {
               type="button"
               onClick={() => setRegion(r)}
               aria-pressed={selected}
-              className={`focus-ring press field-label relative rounded-full border px-4 py-2 transition-colors ${
+              className={`focus-ring press field-label relative rounded-full border px-4 py-2.5 transition-colors ${
                 selected
                   ? "border-brand text-white"
                   : "border-rule text-ink-70 hover:border-brand/45 hover:text-ink"
