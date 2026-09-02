@@ -165,12 +165,6 @@ body {
   opacity: 1;
 }
 
-/* With the search row docked underneath, the fade belongs to the row's lower
-   edge — two of them stacked would read as a double rule. */
-.scroll-edge[data-search="true"]::after {
-  opacity: 0;
-}
-
 /* A soft light behind the hero artwork; depth without another colour. */
 .brand-glow::before {
   content: "";

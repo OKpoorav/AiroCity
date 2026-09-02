@@ -3,7 +3,6 @@
 import { motion } from "motion/react";
 import { LogIn, MessageSquare } from "lucide-react";
 import { easeReveal } from "@/lib/motion";
-import { DestinationSearch } from "./destination-search";
 import { HeroVideo } from "./hero-video";
 
 export function Hero() {
@@ -15,7 +14,7 @@ export function Hero() {
 
   return (
     <section id="top" className="relative z-30">
-      <div className="mx-auto grid max-w-[1240px] gap-14 px-5 pt-10 pb-12 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-12 lg:pt-16 lg:pb-16">
+      <div className="mx-auto grid max-w-[1240px] gap-14 px-5 pt-10 pb-12 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-12 lg:pt-14 lg:pb-16">
         <div className="max-w-[41rem]">
           <motion.p
             {...rise(0.05)}
@@ -67,10 +66,6 @@ export function Hero() {
               <MessageSquare size={17} aria-hidden />
               Enquire
             </a>
-          </motion.div>
-
-          <motion.div {...rise(0.5)} className="mt-9">
-            <DestinationSearch />
           </motion.div>
 
         </div>
